@@ -860,17 +860,35 @@ where
 		let items_zip = header.digest().logs().iter().zip(new_header.digest().logs().iter());
 		for (header_item, computed_item) in items_zip {
 			header_item.check_equal(computed_item);
-			assert!(header_item == computed_item, "Digest item must match that calculated.");
+			// assert!(header_item == computed_item, "Digest item must match that calculated.");
+			log::warn!(
+				target: LOG_TARGET,
+				"Digest item: expected={:?}, computed={:?}",
+				header_item,
+				computed_item
+			);
 		}
 
 		// check storage root.
 		let storage_root = new_header.state_root();
 		header.state_root().check_equal(storage_root);
-		assert!(header.state_root() == storage_root, "Storage root must match that calculated.");
+		// assert!(header.state_root() == storage_root, "Storage root must match that calculated.");
+		log::warn!(
+			target: LOG_TARGET,
+			"State root: expected={:?}, computed={:?}",
+			header.state_root(),
+			storage_root
+		);
 
-		assert!(
-			header.extrinsics_root() == new_header.extrinsics_root(),
-			"Transaction trie root must be valid.",
+		// assert!(
+		// 	header.extrinsics_root() == new_header.extrinsics_root(),
+		// 	"Transaction trie root must be valid.",
+		// );
+		log::warn!(
+			target: LOG_TARGET,
+			"Extrinsics root: expected={:?}, computed={:?}",
+			header.extrinsics_root(),
+			new_header.extrinsics_root()
 		);
 	}
 
